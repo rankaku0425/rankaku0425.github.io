@@ -912,43 +912,66 @@ main { padding-top: var(--nav-h); }
     text-underline-offset: 3px;
 }
 
-.dl-voice-wait {
+.dl-voice {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 48px 24px;
+    align-items: stretch;
     background: var(--p-surface);
     border-radius: 16px;
-    border: 1.5px dashed rgba(45, 107, 196, 0.25);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(45, 107, 196, 0.08);
     margin-bottom: 48px;
-    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
 }
 
-.dl-voice-wait__icon {
-    color: var(--p-blue);
-    opacity: 0.5;
-    width: 48px;
-    height: 48px;
+.dl-voice:hover {
+    box-shadow: 0 6px 24px rgba(45, 107, 196, 0.16);
+    transform: translateY(-3px);
 }
 
-.dl-voice-wait__icon svg {
-    width: 100%;
-    height: 100%;
+.dl-voice__thumb {
+    flex: 0 0 280px;
+    background: var(--p-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.dl-voice-wait__title {
-    font-family: var(--font-en);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--p-blue);
+.dl-voice__img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    padding: 16px;
 }
 
-.dl-voice-wait__text {
-    font-size: 0.92rem;
+.dl-voice__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 28px 32px;
+}
+
+.dl-voice__name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--p-text);
+}
+
+.dl-voice__desc {
+    font-size: 0.88rem;
     color: var(--p-muted);
     line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .dl-voice { flex-direction: column; }
+    .dl-voice__thumb { flex-basis: auto; height: 200px; }
+    .dl-voice__body { padding: 20px 20px 24px; }
+    .dl-voice__name { font-size: 1.25rem; }
+    .dl-voice__btn { width: 100%; justify-content: center; padding: 12px 16px; }
 }
 
 .dl-section-sep {
