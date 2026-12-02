@@ -233,3 +233,36 @@ document.querySelectorAll('.rule-tab-btn').forEach(btn => {
     });
 });
 
+// ===================================================
+// グッズカード演出：初めて画面に入ったとき一度だけ再生
+// ===================================================
+(function () {
+    const cards = document.querySelectorAll('.goods-stamp--fx');
+    if (!cards.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-inview');
+            io.unobserve(entry.target);
+        });
+    }, { threshold: 0.35 });
+
+    cards.forEach(card => {
+        io.observe(card);
+
+        // マウス位置に応じて画像がわずかに動く（視差）
+        const visual = card.querySelector('.goods-stamp__visual');
+        if (!visual) return;
+        visual.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = visual.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2);
+            card.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2);
+        });
+        visual.addEventListener('pointerleave', () => {
+            card.style.setProperty('--mx', 0);
+            card.style.setProperty('--my', 0);
+        });
+    });
+})();
